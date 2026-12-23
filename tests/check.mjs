@@ -51,6 +51,9 @@ check('local files exist', html && !missing.length, missing.join());
 check('no phone number', !/\+91|\d{10}/.test(html));
 check('only the right GitHub account', refs.filter((r) => r.includes('github.com/')).every((r) => r.includes('github.com/loneryderr536')));
 check('images have alt and size', [...html.matchAll(/<img[^>]*>/g)].every(([t]) => /alt="/.test(t) && /width="/.test(t) && /height="/.test(t)));
+check('avatar model present', existsSync(join(root, 'assets/john.glb')));
+check('no old mascot left', !/kutty|elephant|pawoo/i.test(html + css + read('js/main.js') + read('README.md')));
+check('every tour stop is complete', [...html.matchAll(/<[^>]*data-say[^>]*>/g)].length === 8 && [...html.matchAll(/<[^>]*data-say[^>]*>/g)].every(([t]) => /data-name/.test(t) && /data-pose="(point|open|wave)"/.test(t)));
 check('reduced motion handled', css.includes('prefers-reduced-motion'));
 
 if (process.argv.includes('--links')) {

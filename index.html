@@ -14,59 +14,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+Chettan+2:wght@600;700;800&family=Figtree:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"}}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="sky" aria-hidden="true"><i class="sky-dusk"></i><i class="sky-night"></i><i class="sky-stars"></i></div>
 
-<!-- Shared gradients for both copies of the mascot -->
-<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
-  <defs>
-    <radialGradient id="k-skin" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#8fd0cb"/><stop offset=".6" stop-color="#559fa1"/><stop offset="1" stop-color="#34747d"/></radialGradient>
-    <linearGradient id="k-trunk" gradientUnits="userSpaceOnUse" x1="150" y1="140" x2="240" y2="240"><stop offset="0" stop-color="#7bc0bd"/><stop offset="1" stop-color="#4b9397"/></linearGradient>
-    <linearGradient id="k-ear" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb27a"/><stop offset="1" stop-color="#ff6f91"/></linearGradient>
-    <linearGradient id="k-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#f5a02c"/></linearGradient>
-    <linearGradient id="k-warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24b"/><stop offset=".5" stop-color="#ff8f66"/><stop offset="1" stop-color="#ff7a9c"/></linearGradient>
-  </defs>
-</svg>
-
-<template id="kutty-template">
-  <svg class="kutty" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
-    <ellipse class="k-shadow" cx="160" cy="306" rx="96" ry="10"/>
-    <g class="k-body">
-      <ellipse cx="160" cy="238" rx="74" ry="62" fill="url(#k-skin)"/>
-      <ellipse cx="160" cy="250" rx="48" ry="40" fill="#a9ddd7" opacity=".45"/>
-      <g fill="url(#k-skin)"><rect x="88" y="256" width="56" height="50" rx="24"/><rect x="176" y="256" width="56" height="50" rx="24"/></g>
-      <g fill="#f3fbf6" opacity=".9"><circle cx="103" cy="299" r="5"/><circle cx="116" cy="301" r="5"/><circle cx="129" cy="299" r="5"/><circle cx="191" cy="299" r="5"/><circle cx="204" cy="301" r="5"/><circle cx="217" cy="299" r="5"/></g>
-    </g>
-    <g class="k-head">
-      <g class="k-ear k-ear-l"><path d="M116 104C74 48 10 70 10 138c0 62 60 88 106 52z" fill="url(#k-skin)"/><path d="M106 112C74 76 28 90 28 138c0 44 42 60 78 38z" fill="url(#k-ear)" opacity=".85"/></g>
-      <g class="k-ear k-ear-r"><path d="M204 104c42-56 106-34 106 34 0 62-60 88-106 52z" fill="url(#k-skin)"/><path d="M214 112c32-36 78-22 78 26 0 44-42 60-78 38z" fill="url(#k-ear)" opacity=".85"/></g>
-      <path d="M160 58c50 0 78 32 78 76 0 46-34 74-78 74s-78-28-78-74c0-44 28-76 78-76z" fill="url(#k-skin)"/>
-      <path d="M150 60q-6-16-16-18M160 58q0-16 4-22M170 60q6-12 16-14" fill="none" stroke="#34747d" stroke-width="4" stroke-linecap="round"/>
-      <!-- Nettipattam: the gold forehead ornament worn by Kerala's festival elephants -->
-      <g><path d="M126 66q34-14 68 0l-8 34q-10 26-26 34-16-8-26-34z" fill="url(#k-gold)"/><g fill="#e2496f"><circle cx="160" cy="82" r="7"/><circle cx="142" cy="80" r="4"/><circle cx="178" cy="80" r="4"/><circle cx="149" cy="100" r="4"/><circle cx="171" cy="100" r="4"/><circle cx="160" cy="116" r="4.5"/></g></g>
-      <g class="k-eyes"><ellipse cx="116" cy="142" rx="15" ry="17" fill="#fff"/><ellipse cx="204" cy="142" rx="15" ry="17" fill="#fff"/><g class="k-pupils"><circle cx="117" cy="143" r="10" fill="#08222b"/><circle cx="203" cy="143" r="10" fill="#08222b"/><circle cx="121" cy="138" r="3.6" fill="#fff"/><circle cx="207" cy="138" r="3.6" fill="#fff"/></g></g>
-      <g fill="#ff7a8f" opacity=".5"><ellipse cx="100" cy="170" rx="13" ry="8"/><ellipse cx="220" cy="170" rx="13" ry="8"/></g>
-      <path d="M128 182q-4 20 8 26 6-10 4-24z" fill="#fff6e2"/><path d="M192 180q6 14-2 22-8-6-8-18z" fill="#fff6e2"/>
-      <g class="k-trunk">
-        <path d="M160 152C158 196 160 238 200 238 230 238 240 222 238 204" fill="none" stroke="url(#k-trunk)" stroke-width="32" stroke-linecap="round"/>
-        <path d="M148 178q12 6 24 0M150 198q12 5 23-2M158 218q12 0 20-10" fill="none" stroke="#34747d" stroke-width="3" stroke-linecap="round" opacity=".55"/>
-        <g class="k-props" transform="translate(238 188)">
-          <g data-p="flower"><path d="M0 14V-2" stroke="#2f8f6b" stroke-width="5"/><g fill="url(#k-warm)"><circle cy="-34" r="13"/><circle cx="15" cy="-22" r="13"/><circle cx="9" cy="-5" r="13"/><circle cx="-9" cy="-5" r="13"/><circle cx="-15" cy="-22" r="13"/></g><circle cy="-18" r="8" fill="#ffe08a"/></g>
-          <g data-p="scroll"><rect x="-24" y="-56" width="48" height="60" rx="4" fill="#fff3d6"/><rect x="-30" y="-62" width="60" height="12" rx="6" fill="#f5a02c"/><rect x="-30" y="-2" width="60" height="12" rx="6" fill="#f5a02c"/><path d="M-14-40h28M-14-29h28M-14-18h14" stroke="#34747d" stroke-width="4" stroke-linecap="round"/><path d="M6-16l5 5 9-11" stroke="#e2496f" stroke-width="4" fill="none" stroke-linecap="round"/></g>
-          <g data-p="map"><path d="M-36-48l24-8 24 8 24-8v52l-24 8-24-8-24 8z" fill="#fff3d6"/><path d="M-12-56v52M12-48v52" stroke="#e8c98a" stroke-width="2"/><path d="M-26-12q10-26 24-14t24-14" stroke="#34747d" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round" fill="none"/><path d="M22-34c-14-16-6-26 0-26s14 10 0 26z" fill="#e2496f"/><circle cx="22" cy="-50" r="3.5" fill="#fff"/></g>
-          <g data-p="ship"><path d="M-36-14h72l-12 24h-48z" fill="#e2496f"/><rect x="-26" y="-30" width="16" height="16" fill="#ffc24b"/><rect x="-8" y="-30" width="16" height="16" fill="#ff8f66"/><rect x="-8" y="-46" width="16" height="16" fill="#8fd0cb"/><rect x="12" y="-42" width="14" height="28" rx="2" fill="#fff3d6"/></g>
-          <g data-p="carrot"><path d="M-16-34Q0-46 16-34 12 0 0 14-12 0-16-34z" fill="#ff8f4c"/><path d="M-10-20h9M2-8h8" stroke="#d9612b" stroke-width="3" stroke-linecap="round"/><path d="M0-38q-14-6-12-22M0-38V-64M0-38q14-6 12-22" stroke="#4cbf8b" stroke-width="6" stroke-linecap="round" fill="none"/></g>
-          <g data-p="laptop"><rect x="-32" y="-50" width="64" height="44" rx="5" fill="#0c3640" stroke="#fff3d6" stroke-width="4"/><path d="M-16-36l8 8-8 8M0-19h14" stroke="#ffc24b" stroke-width="4" stroke-linecap="round" fill="none"/><rect x="-40" y="-6" width="80" height="9" rx="4.5" fill="#fff3d6"/></g>
-          <g data-p="mic"><rect x="-6" y="-26" width="12" height="42" rx="6" fill="#0c3640"/><circle cy="-40" r="19" fill="url(#k-warm)"/><path d="M-17-44h34M-17-35h34M-6-57v34M6-57v34" stroke="#0c3640" stroke-width="2" opacity=".5"/></g>
-          <g data-p="letter"><rect x="-36" y="-48" width="72" height="48" rx="6" fill="#fff3d6"/><path d="M-34-44L0-20l34-24" stroke="#f5a02c" stroke-width="4" fill="none"/><path d="M0-6c-14-9-9-19 0-13 9-6 14 4 0 13z" fill="#e2496f"/></g>
-        </g>
-      </g>
-    </g>
-  </svg>
-</template>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false"><defs><linearGradient id="warm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc24b"/><stop offset=".5" stop-color="#ff8f66"/><stop offset="1" stop-color="#ff7a9c"/></linearGradient></defs></svg>
 
 <header class="nav">
   <a class="nav-name" href="#top">John Titus</a>
@@ -102,14 +57,13 @@
       <p class="lede">They read long tenders, plan trips and reroute cargo ships, then show you exactly how they got there. I'm a Generative AI intern at Yemoka and an M.Sc. Data Science student in Kerala.</p>
       <p class="actions"><a class="btn" href="#work">See my work</a><a class="btn btn-quiet" href="https://github.com/loneryderr536" rel="noopener">GitHub</a></p>
     </div>
-    <button class="hero-kutty" type="button" data-kutty="flower" aria-label="Pet Kutty the elephant"></button>
-    <p class="hero-note">This is Kutty. Elephants never forget, and neither do my agents.</p>
+    <button class="hero-avatar" type="button" aria-label="John's 3D avatar. Press to get a wave."><img src="assets/john.webp" alt="" width="640" height="800"></button>
   </section>
 
   <section class="work" id="work">
     <h2>Four I'd show you <span class="grad">first</span></h2>
 
-    <article class="feature" data-prop="scroll" data-say="Page 47, clause 3. I checked.">
+    <article class="feature" data-name="TenderSathi" data-pose="point" data-say="This one's live, so you can open it and look around.">
       <a class="shot" href="https://tendersathi-eight.vercel.app" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/loneryderr536/TenderSathi/HEAD/screenshots/01_eligibility_report.png" alt="" width="1280" height="1000" loading="lazy"></a>
       <div class="feature-text">
         <h3>TenderSathi</h3>
@@ -121,14 +75,14 @@
       </div>
     </article>
 
-    <article class="feature flip" data-prop="map" data-say="Three coffee shops, then a park!">
+    <article class="feature flip" data-name="Trippy" data-pose="open" data-say="I'm building this one at Yemoka.">
       <div class="shot art" aria-hidden="true">
         <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
           <rect width="640" height="400" fill="#0f4650"/>
           <path d="M-10 300q120-70 210-20t200-40 260-10v180H-10z" fill="#17606a"/>
           <path d="M420-10q-30 90 40 150t190 40V-10z" fill="#17606a"/>
           <g stroke="#2a7f86" stroke-width="10" fill="none"><path d="M-10 120q200 20 300-60T560-10M120 410q20-160 160-190t370 20M300 410q60-120 40-200T400-10"/></g>
-          <path class="route" d="M96 318C150 200 230 290 292 214S400 90 462 150s60 100 96 60" fill="none" stroke="url(#k-warm)" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>
+          <path class="route" d="M96 318C150 200 230 290 292 214S400 90 462 150s60 100 96 60" fill="none" stroke="url(#warm)" stroke-width="9" stroke-linecap="round" stroke-dasharray="2 20"/>
           <g fill="#ffc24b"><path d="M96 322c-34-40-16-66 0-66s34 26 0 66z"/><path d="M292 218c-34-40-16-66 0-66s34 26 0 66z" fill="#ff8f66"/><path d="M462 154c-34-40-16-66 0-66s34 26 0 66z" fill="#ff8f66"/><path d="M558 214c-34-40-16-66 0-66s34 26 0 66z" fill="#ff7a9c"/></g>
           <g fill="#07272f"><circle cx="96" cy="279" r="8"/><circle cx="292" cy="175" r="8"/><circle cx="462" cy="111" r="8"/><circle cx="558" cy="171" r="8"/></g>
         </svg>
@@ -142,7 +96,7 @@
       </div>
     </article>
 
-    <article class="feature" data-prop="ship" data-say="Suez is shut? Africa it is.">
+    <article class="feature" data-name="Supplychainer" data-pose="point" data-say="Pick a demo route and see what it does when Suez closes.">
       <a class="shot" href="https://loneryderr536.github.io/Supply-chainer/" rel="noopener" tabindex="-1" aria-hidden="true"><img src="https://raw.githubusercontent.com/loneryderr536/Supply-chainer/HEAD/screenshots/01_suez_reroute.png" alt="" width="2400" height="1500" loading="lazy"></a>
       <div class="feature-text">
         <h3>Supplychainer</h3>
@@ -154,7 +108,7 @@
       </div>
     </article>
 
-    <article class="feature flip" data-prop="carrot" data-say="Use the carrot today. Or give it to me.">
+    <article class="feature flip" data-name="Savr" data-pose="open" data-say="This one won First Prize at Eneryia '25.">
       <div class="shot art" aria-hidden="true">
         <svg viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice">
           <rect width="640" height="400" fill="#4a2544"/><circle cx="320" cy="210" r="170" fill="#6a3252"/>
@@ -175,7 +129,7 @@
     </article>
   </section>
 
-  <section class="more" data-prop="laptop" data-say="There's more? There's more.">
+  <section class="more" data-name="more projects" data-pose="point" data-say="Eight more. Each one links to the code or the live site.">
     <h2>And eight <span class="grad">more</span></h2>
     <ul class="index">
       <li><a href="https://github.com/loneryderr536/chitFund_Agent" rel="noopener"><h3>Chit Settlement Agent</h3><p>Settles a chit fund's monthly auction, flags bid-rigging, and pays no one until a person approves.</p><span>JavaScript, TrueForge</span></a></li>
@@ -189,7 +143,7 @@
     </ul>
   </section>
 
-  <section class="experience" id="experience" data-prop="laptop" data-say="Kerala mornings, Sydney afternoons.">
+  <section class="experience" id="experience" data-name="experience" data-pose="open" data-say="I work from Kerala with a team in Sydney.">
     <h2>Where I've <span class="grad">worked</span></h2>
     <ol class="path">
       <li><p class="when">May 2026 to now</p><div><h3>Generative AI Intern, Yemoka</h3><p>Building Trippy with a team in Sydney, remotely. I also wrote up our internal findings on where retrieval fails, the limits of embedding models, and personalising for brand-new users.</p></div></li>
@@ -203,7 +157,7 @@
     </div>
   </section>
 
-  <section class="beyond" id="beyond" data-prop="mic" data-say="Is this thing on? Pawoo!">
+  <section class="beyond" id="beyond" data-name="beyond code" data-pose="open" data-say="Away from the keyboard, I'm usually running or hosting something.">
     <h2>I'm also good with a <span class="grad">microphone</span></h2>
     <p class="lede">Agents are only useful if someone can explain them. I've had practice.</p>
     <div class="stage">
@@ -215,7 +169,7 @@
     </div>
   </section>
 
-  <section class="contact" id="contact" data-prop="letter" data-say="I'll carry your letter myself.">
+  <section class="contact" id="contact" data-name="contact" data-pose="wave" data-say="That's the tour. Thanks for coming along.">
     <h2>Got something for me to <span class="grad">build?</span></h2>
     <p class="lede">I'm looking for AI engineer, LLM engineer and GenAI developer roles, remote or anywhere I can relocate to.</p>
     <p class="actions"><a class="btn" href="mailto:johnktitus.02@gmail.com">Email me</a><a class="btn btn-quiet" href="https://www.linkedin.com/in/john-kankalil-titus-9836a21aa" rel="noopener">LinkedIn</a><a class="btn btn-quiet" href="https://github.com/loneryderr536" rel="noopener">GitHub</a></p>
@@ -223,16 +177,14 @@
   </section>
 </main>
 
-<footer><p>John Kankalil Titus, Ernakulam, Kerala. Kutty was drawn for this page.</p></footer>
+<footer><p>John Kankalil Titus, Ernakulam, Kerala.</p></footer>
 
-<aside class="companion" hidden>
-  <p class="bubble" aria-hidden="true"></p>
-  <button class="companion-kutty" type="button" data-kutty="scroll" aria-label="Pet Kutty the elephant"></button>
-  <button class="companion-close" type="button" aria-label="Hide Kutty">&times;</button>
+<aside class="guide" aria-label="Guided tour" hidden>
+  <div class="bubble"><p class="guide-line"></p><button class="guide-next" type="button"></button></div>
+  <button class="guide-figure" type="button" aria-label="John, your guide" aria-expanded="false"><img src="assets/john.webp" alt="" width="640" height="800"></button>
+  <button class="guide-close" type="button" aria-label="Hide the guide">&times;</button>
 </aside>
-<p class="sr" role="status"></p>
 
-<script src="js/kutty.js"></script>
-<script src="js/main.js"></script>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
